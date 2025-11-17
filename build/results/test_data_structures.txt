@@ -1,0 +1,5 @@
+test/test_data_structures.c:26:test_demo_should_pass:[42mPASS[0m
+
+-----------------------
+1 Tests 0 Failures 0 Ignored 
+[42mOK[0m
