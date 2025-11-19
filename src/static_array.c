@@ -10,16 +10,14 @@
 
 #define ARRAY_MAX_SIZE 10
 
-typedef struct
-{
+typedef struct {
     int data[ARRAY_MAX_SIZE];
     int capacity;
     int size;
 } static_array_t;
 
 // Initialize or create
-void array_create(static_array_t *array)
-{
+void array_create(static_array_t *array) {
     array->capacity = ARRAY_MAX_SIZE;
     array->size = 0;
 }
