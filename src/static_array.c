@@ -1,0 +1,57 @@
+/**
+ * \file            static_array.c
+ * \brief           static_array module source
+ *
+ * Author:          pmdn <pmdn@pmadina.com>
+ * Version:         0.1
+ */
+
+#include "static_array.h"
+
+#define ARRAY_MAX_SIZE 10
+
+typedef struct
+{
+    int data[ARRAY_MAX_SIZE];
+    int capacity;
+    int size;
+} static_array_t;
+
+// Initialize or create
+void array_create(static_array_t *array)
+{
+    array->capacity = ARRAY_MAX_SIZE;
+    array->size = 0;
+}
+
+// Append element to end
+
+// Insert element at index
+
+// Delete element at index
+
+// Search for element (index)
+
+// Search for element (value)
+
+// Print array
+
+// Check size and status (empty/full)
+
+// Delete or destroy array
+
+/* Error Handling and Return Codes
+- Use return codes (`0` for success, `-1` for failure) to indicate operation
+status.
+- Check for edge cases like:
+  - Array full (`size >= capacity`).
+  - Invalid indices (`index < 0` or `index >= size` for deletion, `index > size`
+for insertion).
+  - Empty array (implicitly handled in most operations via `size`). */
+
+/* Testing Strategy
+- Test normal cases: Insert elements, delete elements, search for existing
+values.
+- Test edge cases: Insert into full array, delete from empty array, invalid
+indices.
+- Test boundary cases: Insert/delete at index 0 or `size - 1`. */

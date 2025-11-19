@@ -17,6 +17,7 @@ extern "C" {
 #include <stdint.h>
 
 // [MODULE_INCLUDES] Each new module added with --add <module> will automatically include here.
+#include "static_array.h"
 
 
 // Project-level API
