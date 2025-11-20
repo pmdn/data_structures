@@ -5,10 +5,12 @@
 *.dll
 *.exe
 *.o
+*.out
 *.so
 *.d
 /.cache/
-
+/build/
+    
 # Packages #
 ############
 # it's better to unpack these files and commit the raw source

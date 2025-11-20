@@ -135,8 +135,8 @@ test: $(BUILD_PATHS) $(RESULTS)
 	@echo "-----------------------\nSUMMARY:\n-----------------------"; echo "$(SUMMARY)"
 	@echo "\n✅ Tests finished."
 
-# Exclude both the demo entry point (main.o), but not the project core, from tests
-$(PATHB)test_%.$(TARGET_EXTENSION): $(filter-out $(PATHO)main.o,$(OBJECTS))
+# Pattern rule: build/test_xxx.out depends on its own test_xxx.o + all non-test app objects + unity.o
+$(PATHB)test_%.$(TARGET_EXTENSION): $(PATHO)test_%.o $(PATHO)unity.o $(filter-out $(PATHO)main.o $(PATHO)test_%.o $(PATHO)unity.o,$(OBJECTS))
 	$(LINK) -o $@ $^
 
 $(PATHR)test_%.txt: $(PATHB)test_%.$(TARGET_EXTENSION)

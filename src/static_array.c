@@ -8,18 +8,10 @@
 
 #include "static_array.h"
 
-#define ARRAY_MAX_SIZE 10
 
-typedef struct {
-    int data[ARRAY_MAX_SIZE];
-    int capacity;
-    int size;
-} static_array_t;
-
-// Initialize or create
-void array_create(static_array_t *array) {
-    array->capacity = ARRAY_MAX_SIZE;
-    array->size = 0;
+void array_create(static_array_t *arr) {
+    arr->capacity = ARRAY_MAX_SIZE;
+    arr->size = 0;
 }
 
 // Append element to end
