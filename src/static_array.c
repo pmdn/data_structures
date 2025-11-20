@@ -12,9 +12,20 @@
 void array_create(static_array_t *arr) {
     arr->capacity = ARRAY_MAX_SIZE;
     arr->size = 0;
+    for (size_t i = 0; i < ARRAY_MAX_SIZE; i++) {
+        arr->data[i] = 0;
+    }
 }
 
-// Append element to end
+int array_append(static_array_t *arr, int value) {
+    if (arr->size >= arr->capacity) {
+        return -1;
+    }
+    arr->data[arr->size] = value;
+    arr->size++;
+    return 0;
+}
+
 
 // Insert element at index
 

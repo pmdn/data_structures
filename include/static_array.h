@@ -35,6 +35,14 @@ typedef struct {
  */
 void array_create(static_array_t *arr);
 
+/**
+ * \brief           Append element to end of array
+ * \param[in]       *array: pointer to the static array
+ * \param[in]       value: value to add to the end of array
+ * \return          Return -1 if full and 0 if appended correctly
+ */
+int array_append(static_array_t *arr, int value);
+
 #ifdef __cplusplus
 }
 #endif
