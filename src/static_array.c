@@ -26,10 +26,35 @@ int array_append(static_array_t *arr, int value) {
     return 0;
 }
 
+int array_insert_at(static_array_t *arr, int value, size_t index) {
+    if ((index > arr->size) || (arr->size == arr->capacity)) {
+        return -1;
+    }
+    for (size_t i = arr->size; i > index; i--) {
+        arr->data[i] = arr->data[i-1];
+    }
+    arr->data[index] = value;
+    arr->size++;
+    return 0;
+};
 
-// Insert element at index
+int array_delete_at(static_array_t *arr, size_t index) {
+    if ((index > arr->size) || (arr->size == 0)) {
+        return -1;
+    }
+    for (size_t i = index; i < arr->size; i++) {
+        if (i == arr->capacity) {
+            arr->data[i] = 0;
+        }
+        else {
+            arr->data[i] = arr->data[i+1];
+        }
+    }
+    arr->size--;
+    return 0;
+};
 
-// Delete element at index
+
 
 // Search for element (index)
 

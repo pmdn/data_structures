@@ -106,5 +106,59 @@
    "build/objs/test_data_structures.o"
   ],
   "file": "test/test_data_structures.c"
+ },
+ {
+  "directory": "/home/patxi/Projects/Code/data_structures",
+  "arguments": [
+   "gcc",
+   "-c",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-std=c11",
+   "-I.",
+   "-Itest/unity/",
+   "-Isrc/",
+   "-Iinclude/",
+   "-Ilib/",
+   "-O2",
+   "-DNDEBUG",
+   "-MP",
+   "-MD",
+   "-MF",
+   "build/depends/static_array.d",
+   "-DUNITY_OUTPUT_COLOR",
+   "src/static_array.c",
+   "-o",
+   "build/objs/static_array.o"
+  ],
+  "file": "src/static_array.c"
+ },
+ {
+  "directory": "/home/patxi/Projects/Code/data_structures",
+  "arguments": [
+   "gcc",
+   "-c",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-std=c11",
+   "-I.",
+   "-Itest/unity/",
+   "-Isrc/",
+   "-Iinclude/",
+   "-Ilib/",
+   "-O2",
+   "-DNDEBUG",
+   "-MP",
+   "-MD",
+   "-MF",
+   "build/depends/test_static_array.d",
+   "-DUNITY_OUTPUT_COLOR",
+   "test/test_static_array.c",
+   "-o",
+   "build/objs/test_static_array.o"
+  ],
+  "file": "test/test_static_array.c"
  }
 ]
