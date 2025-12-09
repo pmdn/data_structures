@@ -7,14 +7,26 @@
  */
 
 #include "static_array.h"
+#include <stddef.h>
+#include <stdio.h>
 
 
-void array_create(static_array_t *arr) {
-    arr->capacity = ARRAY_MAX_SIZE;
-    arr->size = 0;
+static_array_t array_create() {
+    static_array_t arr;
+    arr.capacity = ARRAY_MAX_SIZE;
+    arr.size = 0;
     for (size_t i = 0; i < ARRAY_MAX_SIZE; i++) {
-        arr->data[i] = 0;
+        arr.data[i] = 0;
     }
+    return arr;
+}
+
+int array_is_empty(static_array_t arr) {
+    return ((arr.size == 0) ? 1 : 0);
+}
+
+int array_is_full(static_array_t arr) {
+    return ((arr.size == arr.capacity) ? 1 : 0);
 }
 
 int array_append(static_array_t *arr, int value) {
@@ -27,7 +39,7 @@ int array_append(static_array_t *arr, int value) {
 }
 
 int array_insert_at(static_array_t *arr, int value, size_t index) {
-    if ((index > arr->size) || (arr->size == arr->capacity)) {
+    if ((index > (arr->size - 1)) || (arr->size == arr->capacity)) {
         return -1;
     }
     for (size_t i = arr->size; i > index; i--) {
@@ -39,7 +51,7 @@ int array_insert_at(static_array_t *arr, int value, size_t index) {
 };
 
 int array_delete_at(static_array_t *arr, size_t index) {
-    if ((index > arr->size) || (arr->size == 0)) {
+    if ((index > (arr->size - 1)) || (arr->size == 0)) {
         return -1;
     }
     for (size_t i = index; i < arr->size; i++) {
@@ -54,13 +66,24 @@ int array_delete_at(static_array_t *arr, size_t index) {
     return 0;
 };
 
+int array_display(static_array_t *arr) {
+    printf("The capacity of the array is: %zu\n", arr->capacity);
+    printf("The size of the array is: %zu\n", arr->size);
+    if (!array_is_empty(*arr)) {
+        printf("The values of the array are:\n");
+        for (size_t i = 0; i < arr->size; ++i) {
+            printf("Index %zu: %d\n", i, arr->data[i]);
+        }
+    } else {
+        printf("The array is empty!\n");
+    }
+    return 0;
+}
 
 
 // Search for element (index)
 
 // Search for element (value)
-
-// Print array
 
 // Check size and status (empty/full)
 

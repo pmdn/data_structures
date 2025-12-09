@@ -15,5 +15,7 @@ int main(void) {
     data_structures_init();
 
     printf("Initialization complete.\n");
+
+    static_array_operations();
     return 0;
 }

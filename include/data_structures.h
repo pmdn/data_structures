@@ -22,6 +22,7 @@ extern "C" {
 
 // Project-level API
 void data_structures_init(void);
+void static_array_operations(void);
 
 #ifdef __cplusplus
 }
